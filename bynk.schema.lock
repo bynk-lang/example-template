@@ -15,3 +15,7 @@ name = "value"
 kind = "Cell"
 type = "Int"
 refinement = "Int"
+
+[[agents."example.app.Counter".shapes.fields.paths]]
+path = "value"
+type = "Int"
