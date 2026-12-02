@@ -4,7 +4,11 @@ version = 1
 
 [environments.default.workers.example-app]
 deployed = true
+consumes = []
 
 [environments.default.workers.example-app.contracts]
 
 [environments.default.workers.example-app.expects]
+
+[environments.default.agent_jurisdictions.example-app]
+Counter = "none"
