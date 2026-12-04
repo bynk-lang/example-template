@@ -10,5 +10,7 @@ consumes = []
 
 [environments.default.workers.example-app.expects]
 
+[environments.default.event_routes.example-app]
+
 [environments.default.agent_jurisdictions.example-app]
 Counter = "none"
