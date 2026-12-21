@@ -39,19 +39,18 @@ jobs:
     name: Canary
     needs: e2e
     if: ${{ !cancelled() }}
-    uses: bynk-lang/.github/.github/workflows/canary.yml@a3e43de009be70aef77cb53e54994b824859a58b # v1.1.3
+    uses: bynk-lang/.github/.github/workflows/canary.yml@260ff17cca7a364efa123f51b5c2a3fd2cde29d1 # bynk-lang/.github#51, after v1.1.3
     with:
       # canary.yml takes its scripts from this ref of bynk-lang/.github, so it
       # names the same commit as `uses:` above. Dependabot moves `uses:` only:
       # move this to the same commit in that pull request.
-      canary-ref: a3e43de009be70aef77cb53e54994b824859a58b
+      canary-ref: 260ff17cca7a364efa123f51b5c2a3fd2cde29d1
       version: ${{ github.event.client_payload.version || inputs.version || 'latest' }}
       upstream-result: ${{ needs.e2e.result }}
       kind: example
       source: .
       # Also run `bynk-deploy` as an offline dry run. Needs no credentials. Turn
-      # it off only for a known limit, and say which (the shop does, for
-      # accuser/bynk#1961).
+      # it off only for a known limit, and say which.
       deploy-dry-run: true
       bump: true            # propose moving BYNK_VERSION to a newer release that passes
     # Pass only the bump App's secrets, by name. `secrets: inherit` would hand
