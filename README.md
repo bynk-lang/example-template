@@ -46,7 +46,7 @@ and `GET /counters/:name` reads it. Replace it with your own.
    To run the scenarios the way CI does, serve the app and run the script with
    `BYNK_DEV_URL` set, or push and let `e2e.yml` do it.
 4. **Describe it.** Replace this README: what the app shows off, its routes,
-   how to run it, and any limits from Bynk today.
+   and how to run it.
 
 ## Enrol in the canary
 
@@ -84,7 +84,7 @@ it opens a pull request moving `BYNK_VERSION` to it, with its checks run at
 that version; merge it to move every workflow at once.
 
 That needs the org's bump App (the `BUMP_APP_ID` and `BUMP_APP_KEY` secrets,
-passed with `secrets: inherit` in `bynk-canary.yml`). Outside the org, move
+passed by name in `bynk-canary.yml`). Outside the org, move
 `BYNK_VERSION` by hand.
 
 ## Beyond one context
@@ -95,26 +95,6 @@ authentication and end-to-end scenarios. The recipes at the foot of
 [`e2e/scenarios.sh`](e2e/scenarios.sh) are what it needed beyond this template:
 per-worker URLs, a warm-up for the first call across a Service Binding, signing
 bearer tokens, polling for events, and firing cron.
-
-## Limits to know about
-
-Things Bynk can't do yet that an example will run into, with where they are
-tracked:
-
-- **An agent can't call another context.** It faults at runtime
-  ([accuser/bynk#1960](https://github.com/accuser/bynk/issues/1960)), so do the
-  cross-context calls in a service and keep the agent to its own state.
-- **Events and `bynk deploy` don't compose.** A subscriber must consume the
-  emitter, so the Service Bindings form a cycle and the deploy is refused
-  ([accuser/bynk#1961](https://github.com/accuser/bynk/issues/1961)). If your app
-  subscribes across contexts, set `deploy-dry-run: false` in `bynk-canary.yml`
-  and make `deploy.yml` manual, with a comment naming the issue.
-- **The `system` test tier wires no event fan-out**
-  ([accuser/bynk#1959](https://github.com/accuser/bynk/issues/1959)), so test
-  event-driven flows in the end-to-end scenarios.
-- **A local named like a service collides in tests.** A `let level` beside a
-  `service level` makes the generated test file redeclare it (`TS2451`). Pick
-  another name in the test.
 
 ## Deploy
 
