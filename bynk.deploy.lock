@@ -5,7 +5,7 @@ version = 1
 [environments.default.workers.example-app]
 deployed = true
 consumes = []
-build = "w809f1d6277e3dd4"
+build = "w2b39a7ab698cc99"
 account = "0d0f8e1896ef6130b4c8d26b86349332"
 
 [environments.default.workers.example-app.contracts]
